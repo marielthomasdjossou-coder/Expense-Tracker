@@ -1,0 +1,14 @@
+# Expense Tracker — dépendances d'exécution
+# Installation :  pip install -r requirements.txt
+
+# Interface web
+# (1.46 minimum : API « width= » utilisée pour les boutons et graphiques)
+streamlit>=1.46,<2
+
+# Manipulation et analyse des données
+pandas>=2.0,<4
+numpy>=1.26,<3
+
+# Graphiques
+matplotlib>=3.8,<4
+plotly>=5.18,<8

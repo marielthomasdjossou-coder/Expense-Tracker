@@ -1,0 +1,9 @@
+# Normalise les fins de ligne dans le dépôt (LF), quel que soit l'OS
+* text=auto eol=lf
+
+# Les binaires restent tels quels
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.db binary

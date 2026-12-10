@@ -1,0 +1,44 @@
+# ---------------------------------------------------------------------------
+# Expense Tracker — configuration Streamlit
+# Ce fichier évite l'écran de bienvenue (télémétrie désactivée) et applique
+# le thème émeraude aux composants natifs de Streamlit.
+# ---------------------------------------------------------------------------
+
+[browser]
+# Aucune statistique d'usage envoyée : l'application reste 100 % locale
+# et l'écran « enter your email » ne s'affiche plus au premier lancement.
+gatherUsageStats = false
+
+[server]
+# Ne pas ouvrir automatiquement une seconde fenêtre de navigateur
+headless = false
+# Supprime l'écran « Welcome to Streamlit / Email: » au premier lancement
+showEmailPrompt = false
+# Rechargement à chaud : pratique pendant le développement
+runOnSave = false
+
+[client]
+# Barre d'outils allégée : masque « Deploy » et le menu hamburger
+# pour un rendu digne d'une application installée.
+toolbarMode = "viewer"
+# Affiche les erreurs d'exception dans l'interface en cas de problème
+showErrorDetails = true
+
+[theme]
+base = "light"
+
+# Vert émeraude — couleur d'accent de l'application
+primaryColor = "#059669"
+
+# Fonds : gris très clair pour l'app, blanc pour les surfaces
+backgroundColor = "#f6f7f9"
+secondaryBackgroundColor = "#ffffff"
+
+# Texte : encre principale puis secondaire
+textColor = "#101828"
+
+# Typographie
+font = "sans serif"
+
+[logger]
+level = "info"

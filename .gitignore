@@ -1,0 +1,48 @@
+# ---------------------------------------------------------------------------
+# Expense Tracker — fichiers ignorés par Git
+# ---------------------------------------------------------------------------
+
+# Base de données locale (contient les données personnelles)
+database/*.db
+database/*.db-wal
+database/*.db-shm
+database/*.sqlite
+*.db-journal
+
+# Sauvegardes et exports générés par l'application
+backups/**
+!backups/.gitkeep
+exports/**
+!exports/.gitkeep
+
+# Fichiers de restauration temporaires
+*.restore
+
+# Environnements virtuels Python
+.venv/
+venv/
+env/
+ENV/
+
+# Fichiers de cache Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Fichiers système / éditeurs
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+
+# Fichiers de configuration Streamlit locaux
+.streamlit/secrets.toml
