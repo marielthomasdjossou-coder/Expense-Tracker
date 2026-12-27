@@ -16,23 +16,18 @@ deploy/
 ├── index.html            Frontend (interface en français)
 ├── styles.css            Design system (émeraude / blanc / gris clair)
 ├── app.js                Logique + appels API + graphiques (Chart.js)
+├── index.py              Point d'entrée WSGI unique (routes + statique)
 ├── vercel.json           En-têtes CORS
 ├── requirements.txt      psycopg (pilote PostgreSQL)
 ├── .python-version       Python 3.12
 ├── .env.example          Modèle de chaîne de connexion
 └── api/
-    ├── _shared.py        Routeur WSGI + couche PostgreSQL (cœur)
-    ├── health.py         GET  /api/health
-    ├── meta.py           GET  /api/meta
-    ├── expenses.py       GET/POST/PUT/DELETE /api/expenses
-    ├── summary.py        GET  /api/summary
-    ├── analytics.py      GET  /api/analytics
-    ├── budgets.py        GET/POST/DELETE /api/budgets
-    └── settings.py       GET/PUT /api/settings
+    └── _shared.py        Routeur WSGI + couche PostgreSQL (cœur métier)
 ```
 
-Chaque fichier `api/<nom>.py` expose `app = make_app("<nom>")` : Vercel mappe
-`/api/<nom>` vers ce fichier.
+Le runtime Python de Vercel exige **un seul point d'entrée** : `index.py`
+expose `app`, route `/api/<nom>` vers le handler correspondant (défini dans
+`api/_shared.py`) et sert les fichiers statiques pour toutes les autres routes.
 
 ## Déploiement
 
