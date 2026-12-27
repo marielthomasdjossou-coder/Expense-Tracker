@@ -46,3 +46,7 @@ desktop.ini
 
 # Fichiers de configuration Streamlit locaux
 .streamlit/secrets.toml
+
+# Chaîne de connexion locale du déploiement web (Vercel + Neon)
+deploy/.env.local
+deploy/.env

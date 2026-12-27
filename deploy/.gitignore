@@ -1,0 +1,3 @@
+# Chaînes de connexion locales (jamais commitées)
+.env.local
+.env

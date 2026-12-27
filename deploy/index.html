@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Expense Tracker — Gestion intelligente des dépenses</title>
+  <meta name="description" content="Suivi des dépenses personnelles : budgets, analyses et historique, en ligne." />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <!-- Barre latérale -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">💸</span>
+        <div class="brand-text">
+          <strong>Expense Tracker</strong>
+          <small>Gestion intelligente des dépenses</small>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Navigation">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">📊</span> Tableau de bord
+        </button>
+        <button class="nav-item" data-view="expenses">
+          <span class="nav-icon">➕</span> Dépenses
+        </button>
+        <button class="nav-item" data-view="analytics">
+          <span class="nav-icon">📈</span> Analyses
+        </button>
+        <button class="nav-item" data-view="budgets">
+          <span class="nav-icon">🎯</span> Budgets
+        </button>
+        <button class="nav-item" data-view="settings">
+          <span class="nav-icon">⚙️</span> Paramètres
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="db-status" id="db-status">
+          <span class="dot"></span>
+          <span class="db-status-text">Connexion…</span>
+        </div>
+        <small class="footnote">Données hébergées sur Neon · 100 % à vous</small>
+      </div>
+    </aside>
+
+    <!-- Contenu principal -->
+    <main class="content">
+      <!-- ============================ TABLEAU DE BORD ============================ -->
+      <section class="view active" id="view-dashboard">
+        <header class="page-head">
+          <div>
+            <p class="eyebrow">Expense Tracker</p>
+            <h1>Tableau de bord</h1>
+            <p class="subtitle">Vue d'ensemble de vos finances : où va votre argent.</p>
+          </div>
+          <div class="seg" id="dash-period">
+            <button data-period="month">Ce mois-ci</button>
+            <button data-period="lastmonth">Mois dernier</button>
+            <button data-period="year">Cette année</button>
+            <button data-period="all">Tout</button>
+          </div>
+        </header>
+
+        <div class="hero">
+          <div class="hero-main">
+            <span class="hero-label">Total des dépenses · <span id="hero-period-label">Ce mois-ci</span></span>
+            <div class="hero-amount" id="hero-amount">—</div>
+            <div class="hero-delta" id="hero-delta"></div>
+          </div>
+          <div class="hero-budget" id="hero-budget"></div>
+        </div>
+
+        <div class="stat-grid" id="stat-grid"></div>
+
+        <div class="panels">
+          <div class="panel">
+            <div class="panel-head"><h2>Répartition par catégorie</h2></div>
+            <div id="dash-categories" class="rank-list"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h2>Dépenses récentes</h2></div>
+            <div id="dash-recent" class="rank-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ DÉPENSES ============================ -->
+      <section class="view" id="view-expenses">
+        <header class="page-head">
+          <div>
+            <p class="eyebrow">Gestion</p>
+            <h1>Dépenses</h1>
+            <p class="subtitle">Ajoutez, modifiez et supprimez vos transactions.</p>
+          </div>
+          <button class="btn btn-primary" id="btn-add-expense">＋ Nouvelle dépense</button>
+        </header>
+
+        <div class="filters">
+          <input type="search" id="exp-search" placeholder="Rechercher…" />
+          <select id="exp-category"><option value="">Toutes les catégories</option></select>
+          <select id="exp-payment"><option value="">Tous les modes</option></select>
+          <select id="exp-month"><option value="">Tous les mois</option></select>
+          <button class="btn btn-ghost" id="btn-export">⬇ Export CSV</button>
+        </div>
+
+        <div class="panel">
+          <div class="table-wrap">
+            <table class="data-table" id="expenses-table">
+              <thead>
+                <tr>
+                  <th data-sort="date" class="sortable">Date</th>
+                  <th data-sort="description" class="sortable">Description</th>
+                  <th data-sort="category" class="sortable">Catégorie</th>
+                  <th data-sort="payment_method" class="sortable">Mode</th>
+                  <th data-sort="amount" class="sortable num">Montant</th>
+                  <th class="actions"></th>
+                </tr>
+              </thead>
+              <tbody id="expenses-body"></tbody>
+            </table>
+          </div>
+          <div class="table-foot" id="expenses-foot"></div>
+        </div>
+      </section>
+
+      <!-- ============================ ANALYSES ============================ -->
+      <section class="view" id="view-analytics">
+        <header class="page-head">
+          <div>
+            <p class="eyebrow">Analyse</p>
+            <h1>Analyses</h1>
+            <p class="subtitle">Comprenez la structure de vos dépenses.</p>
+          </div>
+          <div class="month-picker">
+            <select id="an-month"></select>
+            <select id="an-year"></select>
+          </div>
+        </header>
+
+        <div class="panels">
+          <div class="panel chart-panel"><div class="panel-head"><h2>Par catégorie</h2></div><div class="chart-box"><canvas id="chart-category"></canvas></div></div>
+          <div class="panel chart-panel"><div class="panel-head"><h2>Par mode de paiement</h2></div><div class="chart-box"><canvas id="chart-payment"></canvas></div></div>
+          <div class="panel chart-panel wide"><div class="panel-head"><h2>Évolution mensuelle (12 derniers mois)</h2></div><div class="chart-box tall"><canvas id="chart-monthly"></canvas></div></div>
+          <div class="panel chart-panel wide"><div class="panel-head"><h2>Jour par jour</h2></div><div class="chart-box tall"><canvas id="chart-daily"></canvas></div></div>
+          <div class="panel">
+            <div class="panel-head"><h2>Top 5 des dépenses</h2></div>
+            <div id="an-top5" class="rank-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ BUDGETS ============================ -->
+      <section class="view" id="view-budgets">
+        <header class="page-head">
+          <div>
+            <p class="eyebrow">Budgets</p>
+            <h1>Budgets</h1>
+            <p class="subtitle">Fixez des plafonds et suivez votre consommation.</p>
+          </div>
+          <div class="month-picker">
+            <select id="bd-month"></select>
+            <select id="bd-year"></select>
+          </div>
+        </header>
+
+        <div class="panel budget-global" id="budget-global"></div>
+        <div class="panel">
+          <div class="panel-head"><h2>Budgets par catégorie</h2></div>
+          <div id="budget-list" class="budget-list"></div>
+        </div>
+      </section>
+
+      <!-- ============================ PARAMÈTRES ============================ -->
+      <section class="view" id="view-settings">
+        <header class="page-head">
+          <div>
+            <p class="eyebrow">Configuration</p>
+            <h1>Paramètres</h1>
+            <p class="subtitle">Devise, budget par défaut et catégories personnalisées.</p>
+          </div>
+        </header>
+
+        <div class="panel">
+          <div class="setting-row">
+            <div><h2>Devise</h2><p class="muted">Tous les montants seront affichés dans cette devise.</p></div>
+            <select id="set-currency"></select>
+          </div>
+          <div class="setting-row">
+            <div><h2>Budget mensuel par défaut</h2><p class="muted">Utilisé si aucun budget global n'est défini pour le mois.</p></div>
+            <input type="number" id="set-default-budget" min="0" step="1000" placeholder="0" />
+          </div>
+          <div class="setting-row column">
+            <div><h2>Catégories personnalisées</h2><p class="muted">Ajoutez vos propres catégories (une par ligne, puis « Enregistrer »).</p></div>
+            <div class="chips" id="set-categories"></div>
+            <div class="inline">
+              <input type="text" id="set-new-category" placeholder="Nouvelle catégorie…" />
+              <button class="btn btn-ghost" id="btn-add-category">Ajouter</button>
+            </div>
+          </div>
+          <div class="setting-actions">
+            <button class="btn btn-primary" id="btn-save-settings">💾 Enregistrer</button>
+            <span class="save-note" id="settings-note"></span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h2>État du service</h2></div>
+          <div id="service-state" class="muted">Chargement…</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Fenêtre modale : formulaire de dépense -->
+  <div class="modal-backdrop" id="modal" hidden>
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="modal-title">Nouvelle dépense</h2>
+        <button class="modal-close" id="modal-close" aria-label="Fermer">✕</button>
+      </div>
+      <form id="expense-form" autocomplete="off">
+        <input type="hidden" id="f-id" />
+        <label>Montant *</label>
+        <input type="number" id="f-amount" min="0" step="1" required placeholder="0" />
+
+        <label>Date *</label>
+        <input type="date" id="f-date" required />
+
+        <label>Catégorie *</label>
+        <select id="f-category" required></select>
+
+        <label>Mode de paiement *</label>
+        <select id="f-payment" required></select>
+
+        <label>Description *</label>
+        <input type="text" id="f-description" required placeholder="Ex. Courses au marché" />
+
+        <label>Note (facultatif)</label>
+        <input type="text" id="f-note" placeholder="Détails supplémentaires" />
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="btn-cancel">Annuler</button>
+          <button type="submit" class="btn btn-primary" id="btn-submit">Enregistrer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+</body>
+</html>

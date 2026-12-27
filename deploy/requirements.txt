@@ -1,0 +1,2 @@
+# Dépendances des fonctions serverless Vercel (uniquement ce qui est requis).
+psycopg[binary]>=3.2,<4
