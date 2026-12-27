@@ -432,13 +432,16 @@ def _validate_expense_payload(payload: Dict[str, Any], require_id: bool = False)
 def handle_health(req: Request) -> Any:
     if req.method != "GET":
         raise ApiError(405, "M\u00e9thode non autoris\u00e9e.")
-    if _db_status is not True:
+    global _db_status, _db_error
+    if not DATABASE_URL:
+        _db_status = False
+        _db_error = "DATABASE_URL non configur\u00e9e."
+    elif _db_status is not True:
         try:
             init_db()
-        except ApiError:
-            pass
-        except Exception:  # noqa: BLE001
-            pass
+        except Exception as exc:  # noqa: BLE001
+            _db_status = False
+            _db_error = str(exc)
     return {
         "ok": _db_status is True,
         "db": _db_status is True,

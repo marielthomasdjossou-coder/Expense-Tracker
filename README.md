@@ -344,5 +344,47 @@ streamlit run app.py
 
 ---
 
-**Expense Tracker v1.0.0** — Développé avec Python, Streamlit, SQLite,
-Pandas, Matplotlib et Plotly.
+## 15. Déploiement web (Vercel + Neon)
+
+En plus de la version locale Streamlit (SQLite), le dépôt contient une
+**version web** dans le dossier `deploy/` : un frontend statique (même design
+émeraude, interface en français, graphiques Chart.js) et une API serverless
+Python déployés sur **Vercel**, adossés à une base **PostgreSQL managée sur
+[Neon](https://neon.tech)**.
+
+| Élément | Détail |
+| --- | --- |
+| **Frontend** | `deploy/index.html`, `styles.css`, `app.js` (servi par Vercel) |
+| **API** | `deploy/index.py` + `deploy/api/_shared.py` (WSGI, routes `/api/*`) |
+| **Base** | PostgreSQL Neon, connectée via la variable `DATABASE_URL` |
+| **Déploiement** | projet Vercel `expense-tracker`, *Root Directory = `deploy`*, lié à ce dépôt GitHub (déploiement automatique sur push vers `main`) |
+
+### Mise en place (une fois)
+
+1. Créer la base Neon :
+
+   ```powershell
+   # nécessite la variable d'environnement NEON_API_KEY
+   python tools/neon_provision.py
+   ```
+
+   …ou manuellement sur <https://console.neon.tech> → *New Project* →
+   récupérer la *Pooled connection string*.
+
+2. Définir la variable d'environnement `DATABASE_URL` sur le projet Vercel
+   (la chaîne Neon ; modèle dans `deploy/.env.example`).
+
+3. Pousser sur GitHub : le déploiement se déclenche automatiquement.
+
+### Endpoints
+
+`/api/health`, `/api/meta`, `/api/expenses` (CRUD), `/api/summary`,
+`/api/analytics`, `/api/budgets`, `/api/settings` — voir `deploy/README.md`.
+
+> Le mot de passe de la base n'est **jamais** commité : il transite
+> uniquement par la variable d'environnement `DATABASE_URL`.
+
+---
+
+**Expense Tracker v1.1.0** — Développé avec Python, Streamlit, SQLite,
+Pandas, Matplotlib et Plotly. Version web avec Vercel + Neon (PostgreSQL).
