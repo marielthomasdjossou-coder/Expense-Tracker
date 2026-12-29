@@ -38,6 +38,10 @@
 
 * { box-sizing: border-box; }
 
+/* L'attribut HTML `hidden` doit toujours l'emporter, même quand une règle
+   de classe définit un `display` (ex. .modal-backdrop { display: flex }). */
+[hidden] { display: none !important; }
+
 html, body {
   margin: 0;
   padding: 0;
