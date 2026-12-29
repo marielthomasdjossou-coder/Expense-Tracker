@@ -19,7 +19,7 @@ import re
 from datetime import date, datetime
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 from typing import Any, Callable, Dict, List, Optional
-from urllib.parse import parse_qs
+from urllib.parse import parse_qs, parse_qsl, urlencode, urlparse, urlunparse
 
 # ---------------------------------------------------------------------------
 # Configuration
@@ -218,6 +218,12 @@ def _connection_url() -> str:
     if not DATABASE_URL:
         raise ApiError(503, "Base de donn\u00e9es non configur\u00e9e (DATABASE_URL absent).")
     url = DATABASE_URL
+    # « channel_binding » est un paramètre Neon que libpq/psycopg ne reconnaît
+    # pas (erreur « invalid URI query parameter »). On le retire s'il est là.
+    if "channel_binding" in url:
+        parts = urlparse(url)
+        query = [(k, v) for k, v in parse_qsl(parts.query) if k != "channel_binding"]
+        url = urlunparse(parts._replace(query=urlencode(query)))
     if "sslmode" not in url:
         url += ("&" if "?" in url else "?") + "sslmode=require"
     return url
