@@ -409,10 +409,14 @@ function drawDonut(canvasId, labels, values, colors) {
   const el = $("#" + canvasId);
   if (state.charts[canvasId]) state.charts[canvasId].destroy();
   if (!labels.length) { el.parentElement.innerHTML = `<div class="empty">Aucune donnée</div>`; return; }
+  const mobile = window.innerWidth < 900;
   state.charts[canvasId] = new Chart(el, {
     type: "doughnut",
     data: { labels, datasets: [{ data: values, backgroundColor: colors, borderWidth: 2, borderColor: "#fff" }] },
-    options: { plugins: { legend: { position: "right", labels: { font: { size: 12 } } } }, cutout: "62%" },
+    options: {
+      plugins: { legend: { position: mobile ? "bottom" : "right", labels: { font: { size: 12 }, boxWidth: 12 } } },
+      cutout: "62%",
+    },
   });
 }
 
@@ -719,3 +723,10 @@ function debounce(fn, ms) {
 }
 
 document.addEventListener("DOMContentLoaded", init);
+
+// Service worker (PWA) : rend l'application installable et disponible hors ligne.
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js").catch(() => {});
+  });
+}

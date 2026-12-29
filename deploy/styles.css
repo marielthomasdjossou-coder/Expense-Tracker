@@ -468,18 +468,136 @@ input:focus, select:focus { outline: none; border-color: var(--accent); box-shad
 .toast.success { background: var(--accent-strong); }
 
 /* ---------------------------------------------------------------------------
-   Responsive
+   Responsive — tablette & mobile
    ------------------------------------------------------------------------- */
 @media (max-width: 900px) {
-  .app { grid-template-columns: 1fr; }
-  .sidebar { position: static; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; }
-  .nav { flex-direction: row; flex-wrap: wrap; }
-  .sidebar-foot { margin-left: auto; }
-  .content { padding: 20px; }
-  .stat-grid { grid-template-columns: 1fr 1fr; }
-  .panels { grid-template-columns: 1fr; }
+  .app { display: block; }
+
+  /* Barre supérieure fixe */
+  .sidebar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 56px;
+    padding: 0 16px;
+    padding-top: env(safe-area-inset-top);
+    flex-direction: row;
+    align-items: center;
+    gap: 0;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    z-index: 40;
+  }
+  .brand { padding: 0; }
+  .brand-mark { font-size: 22px; }
+  .brand-text strong { font-size: 14px; }
+  .brand-text small { display: none; }
+
+  /* Pied : uniquement le point de statut, aligné à droite */
+  .sidebar-foot {
+    margin: 0 0 0 auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 0;
+    padding: 0;
+  }
+  .footnote { display: none; }
+  .db-status-text { display: none; }
+
+  /* Navigation en barre d'onglets en bas */
+  .nav {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 0;
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    z-index: 40;
+    box-shadow: 0 -4px 16px rgba(16, 24, 40, 0.05);
+  }
+  .nav-item {
+    flex: 1;
+    flex-direction: column;
+    gap: 3px;
+    justify-content: center;
+    min-height: 52px;
+    max-width: 96px;
+    padding: 6px 4px;
+    font-size: 10.5px;
+    font-weight: 600;
+    text-align: center;
+    border-radius: 10px;
+  }
+  .nav-icon { font-size: 22px; line-height: 1; }
+
+  /* Contenu : espace pour la barre du haut et la barre du bas */
+  .content {
+    padding: calc(72px + env(safe-area-inset-top)) 16px calc(88px + env(safe-area-inset-bottom));
+    max-width: 100%;
+  }
+
+  /* Carte héros en colonne */
+  .hero { flex-direction: column; align-items: stretch; gap: 18px; padding: 22px 20px; }
+  .hero-amount { font-size: 34px; }
+  .hero-budget { min-width: 0; }
+
+  .stat-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .panels { grid-template-columns: 1fr; gap: 12px; }
+
+  .page-head { flex-direction: column; align-items: stretch; gap: 14px; }
+  .page-head h1 { font-size: 24px; }
+  .subtitle { font-size: 13.5px; }
+  .page-head .btn { width: 100%; }
+
+  /* Contrôle segmenté scrollable horizontalement */
+  .seg { width: 100%; overflow-x: auto; justify-content: flex-start; }
+  .seg button { flex: none; white-space: nowrap; padding: 8px 14px; }
+
+  /* Sélecteur de mois pleine largeur */
+  .month-picker { width: 100%; }
+  .month-picker select { flex: 1; }
+
+  /* Filtres en grille */
+  .filters { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .filters input[type="search"] { grid-column: 1 / -1; }
+  .filters .btn { grid-column: 1 / -1; }
+
+  /* Panneaux compacts + tableaux scrollables */
+  .panel { padding: 16px; }
+  .table-wrap { -webkit-overflow-scrolling: touch; }
+
+  /* Graphiques plus petits */
+  .chart-panel .chart-box { height: 220px; }
+  .chart-panel .chart-box.tall { height: 260px; }
+
+  /* Paramètres en colonne */
+  .setting-row { flex-direction: column; align-items: stretch; gap: 10px; }
+  .setting-row select, .setting-row input[type="number"] { max-width: none; }
+  .inline { flex-direction: column; }
+
+  /* Zones tactiles confortables */
+  .btn { min-height: 44px; }
+  .icon-btn { width: 40px; height: 40px; }
+
+  /* Fenêtre modale en « bottom sheet » */
+  .modal-backdrop { align-items: flex-end; padding: 0; }
+  .modal {
+    max-width: none;
+    width: 100%;
+    border-radius: 20px 20px 0 0;
+    padding: 20px 18px calc(20px + env(safe-area-inset-bottom));
+    max-height: 92vh;
+  }
+
+  /* Toast au-dessus de la barre d'onglets */
+  .toast { bottom: calc(84px + env(safe-area-inset-bottom)); right: 16px; left: 16px; text-align: center; }
 }
-@media (max-width: 560px) {
+
+@media (max-width: 420px) {
   .stat-grid { grid-template-columns: 1fr; }
-  .hero-amount { font-size: 32px; }
+  .hero-amount { font-size: 30px; }
+  .panel-head h2 { font-size: 15px; }
+  /* Cache la colonne « Mode » du tableau sur les petits écrans */
+  .data-table th:nth-child(4), .data-table td:nth-child(4) { display: none; }
 }

@@ -28,25 +28,33 @@ _MIME = {
     ".png": "image/png",
     ".ico": "image/x-icon",
     ".json": "application/json; charset=utf-8",
+    ".webmanifest": "application/manifest+json; charset=utf-8",
+}
+
+#: Fichiers statiques autorisés (liste blanche — pas de parcours de répertoire).
+_STATIC_FILES = {
+    "": "index.html",
+    "index.html": "index.html",
+    "styles.css": "styles.css",
+    "app.js": "app.js",
+    "sw.js": "sw.js",
+    "manifest.webmanifest": "manifest.webmanifest",
+    "icon.svg": "icon.svg",
 }
 
 
 def _static(path: str):
     """Renvoie (contenu, type_mime) d'un fichier statique embarqué, ou None."""
-    # Empêche tout parcours de répertoire.
     safe = os.path.normpath(path).lstrip("/\\").replace("\\", "/")
-    if safe in ("", "index.html"):
-        safe = "index.html"
-    elif safe in ("styles.css", "app.js"):
-        pass
-    else:
+    filename = _STATIC_FILES.get(safe)
+    if filename is None:
         return None
-    full = os.path.join(BASE, safe)
+    full = os.path.join(BASE, filename)
     if not os.path.isfile(full):
         return None
     with open(full, "rb") as fh:
         body = fh.read()
-    ext = os.path.splitext(safe)[1].lower()
+    ext = os.path.splitext(filename)[1].lower()
     return body, _MIME.get(ext, "application/octet-stream")
 
 
